@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhysioConnect — Clinical-Grade Physiotherapy, Delivered to Your Doorstep | www.physioconnect.online</title>
+    <meta name="description"
+        content="PhysioConnect connects patients with certified, background-verified physiotherapists for personalized at-home recovery. Launching in 90 days across West Bengal." />
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration mapped to exact Material 3 Theme Tokens -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tealPrimary: 'var(--teal-primary)',
+                        onTealPrimary: 'var(--on-teal-primary)',
+                        tealContainer: 'var(--teal-container)',
+                        onTealContainer: 'var(--on-teal-container)',
+
+                        mintSecondary: 'var(--mint-secondary)',
+                        onMintSecondary: 'var(--on-mint-secondary)',
+                        mintContainer: 'var(--mint-container)',
+                        onMintContainer: 'var(--on-mint-container)',
+
+                        coralTertiary: 'var(--coral-tertiary)',
+                        onCoralTertiary: 'var(--on-coral-tertiary)',
+                        coralContainer: 'var(--coral-container)',
+                        onCoralContainer: 'var(--on-coral-container)',
+
+                        appBg: 'var(--bg)',
+                        onAppBg: 'var(--on-bg)',
+                        surface: 'var(--surface)',
+                        onSurface: 'var(--on-surface)',
+                        surfaceVariant: 'var(--surface-variant)',
+                        onSurfaceVariant: 'var(--on-surface-variant)',
+                        outline: 'var(--outline)',
+                        outlineVariant: 'var(--outline-variant)',
+
+                        errorColor: 'var(--error)',
+                        errorContainer: 'var(--error-container)',
+                        onErrorContainer: 'var(--on-error-container)',
+                    },
+                    boxShadow: {
+                        'elevated-light': '0 20px 45px -12px rgba(15, 118, 110, 0.12), 0 6px 18px -4px rgba(15, 23, 42, 0.05)',
+                        'elevated-dark': '0 24px 50px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(45, 212, 191, 0.14)',
+                        'coral-glow': '0 12px 28px -6px rgba(232, 93, 74, 0.42)',
+                        'teal-glow': '0 12px 28px -6px rgba(15, 118, 110, 0.25)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+       EXACT MATERIAL 3 COLOR TOKENS (LIGHT & DARK MODE)
+       ========================================================================== */
+        :root {
+            /* Light Mode Tokens */
+            --teal-primary: #0F766E;
+            --on-teal-primary: #FFFFFF;
+            --teal-container: #E0F2F1;
+            --on-teal-container: #042F2E;
+
+            --mint-secondary: #10B981;
+            --on-mint-secondary: #FFFFFF;
+            --mint-container: #D1FAE5;
+            --on-mint-container: #064E3B;
+
+            --coral-tertiary: #E85D4A;
+            --on-coral-tertiary: #FFFFFF;
+            --coral-container: #FFE4E0;
+            --on-coral-container: #4C0519;
+
+            --bg: #F8FAFC;
+            --on-bg: #0F172A;
+            --surface: #FFFFFF;
+            --on-surface: #0F172A;
+            --surface-variant: #F1F5F9;
+            --on-surface-variant: #475569;
+            --outline: #CBD5E1;
+            --outline-variant: #E2E8F0;
+
+            /* Error Tokens */
+            --error: #DC2626;
+            --error-container: #FEE2E2;
+            --on-error-container: #7F1D1D;
+
+            /* Ambient Aurora Mesh Gradient (Light - Pure Clinical Teal & Aqua Mist) */
+            --aurora-bg:
+                radial-gradient(ellipse 75% 55% at 10% 12%, rgba(224, 242, 241, 0.98) 0%, transparent 60%),
+                radial-gradient(ellipse 65% 50% at 90% 18%, rgba(15, 118, 110, 0.14) 0%, transparent 58%),
+                radial-gradient(ellipse 55% 45% at 75% 88%, rgba(255, 228, 224, 0.45) 0%, transparent 55%),
+                linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 52%, #F8FAFC 100%);
+
+            /* Pure Clinical Teal Brand Gradients (Light) */
+            --teal-gradient-rich: linear-gradient(135deg, #0F766E 0%, #042F2E 100%);
+            --teal-gradient-bar: linear-gradient(90deg, #0F766E 0%, #115E59 50%, #0F766E 100%);
+            --headline-teal-gradient: linear-gradient(135deg, #0F766E 0%, #042F2E 100%);
+        }
+
+        html.dark {
+            /* Dark Mode Tokens */
+            --teal-primary: #2DD4BF;
+            --on-teal-primary: #042F2E;
+            --teal-container: #115E59;
+            --on-teal-container: #CCFBF1;
+
+            --mint-secondary: #34D399;
+            --on-mint-secondary: #064E3B;
+            --mint-container: #065F46;
+            --on-mint-container: #D1FAE5;
+
+            --coral-tertiary: #FF7A68;
+            --on-coral-tertiary: #2B0603;
+            --coral-container: #7F1D1D;
+            --on-coral-container: #FFE4E0;
+
+            --bg: #0B1120;
+            --on-bg: #F1F5F9;
+            --surface: #0F172A;
+            --on-surface: #F1F5F9;
+            --surface-variant: #1E293B;
+            --on-surface-variant: #94A3B8;
+            --outline: #475569;
+            --outline-variant: #334155;
+
+            /* Error Tokens (Dark) */
+            --error: #F87171;
+            --error-container: #7F1D1D;
+            --on-error-container: #FEE2E2;
+
+            /* Ambient Aurora Mesh Gradient (Dark - Pure Clinical Teal) */
+            --aurora-bg:
+                radial-gradient(ellipse 75% 55% at 12% 14%, rgba(17, 94, 89, 0.56) 0%, transparent 60%),
+                radial-gradient(ellipse 65% 50% at 88% 20%, rgba(45, 212, 191, 0.16) 0%, transparent 58%),
+                radial-gradient(ellipse 55% 45% at 72% 88%, rgba(127, 29, 29, 0.25) 0%, transparent 55%),
+                linear-gradient(180deg, #0B1120 0%, #0F172A 52%, #0B1120 100%);
+
+            /* Pure Clinical Teal Brand Gradients (Dark) */
+            --teal-gradient-rich: linear-gradient(135deg, #115E59 0%, #042F2E 100%);
+            --teal-gradient-bar: linear-gradient(90deg, #2DD4BF 0%, #115E59 50%, #2DD4BF 100%);
+            --headline-teal-gradient: linear-gradient(135deg, #2DD4BF 0%, #CCFBF1 100%);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--on-bg);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .aurora-surface {
+            background: var(--aurora-bg);
+            transition: background 0.35s ease;
+        }
+
+        .teal-brand-gradient {
+            background: var(--teal-gradient-rich);
+        }
+
+        .teal-bar-gradient {
+            background: var(--teal-gradient-bar);
+        }
+
+        html.dark {
+            /* Dark Mode Tokens */
+            --teal-primary: #2DD4BF;
+            --on-teal-primary: #042F2E;
+            --teal-container: #115E59;
+            --on-teal-container: #CCFBF1;
+
+            --mint-secondary: #34D399;
+            --on-mint-secondary: #064E3B;
+            --mint-container: #065F46;
+            --on-mint-container: #D1FAE5;
+
+            --coral-tertiary: #FF7A68;
+            --on-coral-tertiary: #2B0603;
+            --coral-container: #7F1D1D;
+            --on-coral-container: #FFE4E0;
+
+            --bg: #0B1120;
+            --on-bg: #F1F5F9;
+            --surface: #0F172A;
+            --on-surface: #F1F5F9;
+            --surface-variant: #1E293B;
+            --on-surface-variant: #94A3B8;
+            --outline: #475569;
+            --outline-variant: #334155;
+
+            /* Error Tokens (Dark) */
+            --error: #F87171;
+            --error-container: #7F1D1D;
+            --on-error-container: #FEE2E2;
+
+            /* Ambient Aurora Mesh Gradient (Dark) */
+            --aurora-bg:
+                radial-gradient(ellipse 75% 55% at 12% 14%, rgba(17, 94, 89, 0.52) 0%, transparent 60%),
+                radial-gradient(ellipse 65% 50% at 88% 20%, rgba(6, 95, 70, 0.42) 0%, transparent 58%),
+                radial-gradient(ellipse 55% 45% at 72% 88%, rgba(127, 29, 29, 0.28) 0%, transparent 55%),
+                linear-gradient(180deg, #0B1120 0%, #0F172A 52%, #0B1120 100%);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--on-bg);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .aurora-surface {
+            background: var(--aurora-bg);
+            transition: background 0.35s ease;
+        }
+
+        /* Subtle Clinical Dot-Grid Texture */
+        .clinical-dot-grid {
+            background-image: radial-gradient(rgba(15, 118, 110, 0.14) 1.15px, transparent 1.15px);
+            background-size: 26px 26px;
+        }
+
+        html.dark .clinical-dot-grid {
+            background-image: radial-gradient(rgba(45, 212, 191, 0.13) 1.15px, transparent 1.15px);
+            background-size: 26px 26px;
+        }
+
+        /* Glassmorphic Sticky Navbar */
+        .glass-nav {
+            background-color: rgba(248, 250, 252, 0.80);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        html.dark .glass-nav {
+            background-color: rgba(11, 17, 32, 0.80);
+        }
+
+        /* Glassmorphic App Preview & Timer Tiles */
+        .glass-tile {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        html.dark .glass-tile {
+            background: rgba(30, 41, 59, 0.78);
+        }
+
+        /* Floating Organic Light Orbs */
+        @keyframes floatSlow {
+
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate3d(18px, -22px, 0) scale(1.06);
+            }
+        }
+
+        @keyframes floatReverse {
+
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+
+            50% {
+                transform: translate3d(-20px, 18px, 0) scale(0.96);
+            }
+        }
+
+        .orb-float-1 {
+            animation: floatSlow 11s ease-in-out infinite;
+        }
+
+        .orb-float-2 {
+            animation: floatReverse 13s ease-in-out infinite;
+        }
+
+        /* Live Launch Dot Ripple */
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.85);
+                opacity: 0.9;
+            }
+
+            75% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .pulse-ring {
+            animation: pulseRing 2.1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* Tabular numerals for zero layout jitter */
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Interactive Category Card Elevation */
+        .bento-card {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease, background-color 0.25s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Headline Gradient Accent (Strictly Clinical Teal) */
+        .headline-gradient {
+            background: var(--headline-teal-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Celebratory Pop-In for Confirmation */
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.94) translateY(8px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-tealContainer selection:text-onTealContainer">
+
+    <!-- ========================================================================
+       1. GLASSMORPHIC STICKY HEADER
+       ======================================================================== -->
+    <header class="sticky top-0 z-50 glass-nav border-b border-outlineVariant transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+            <!-- Brand Mark + Domain Pill -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
+                    <!-- Bespoke Custom SVG Logo Mark for PhysioConnect (Pure Clinical Teal) -->
+                    <div
+                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl teal-brand-gradient text-white flex items-center justify-center shadow-teal-glow transition-transform duration-300 group-hover:scale-105">
+                        <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <!-- Outer Clinical Shield/Ring -->
+                            <path
+                                d="M16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                            <!-- Kinetic Recovery Pulse + Spine Node -->
+                            <path d="M8.5 16.5H12L14 11.5L17.2 20.5L19.5 15H23.5" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="25.5" cy="7.5" r="2.8" fill="currentColor" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span
+                            class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-onAppBg leading-none">
+                            Physio<span class="text-tealPrimary">Connect</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-onSurfaceVariant mt-1 hidden sm:block">
+                            Doorstep Clinical Rehabilitation
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Domain Pill Badge -->
+                <span
+                    class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-tealContainer text-onTealContainer border border-tealPrimary/25">
+                    <span class="w-1.5 h-1.5 rounded-full bg-mintSecondary"></span>
+                    www.physioconnect.online
+                </span>
+            </div>
+
+            <!-- Center Quick Navigation Links -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-onSurfaceVariant"
+                aria-label="Primary Navigation">
+                <a href="#categories" class="hover:text-tealPrimary transition-colors">Specialties</a>
+                <a href="#care-plans" class="hover:text-tealPrimary transition-colors">Care Plans</a>
+                <a href="#how-it-works" class="hover:text-tealPrimary transition-colors">How It Works</a>
+            </nav>
+
+            <!-- Right Controls: Light/Dark Switcher + Coral CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Sleek Sun/Moon Theme Switcher -->
+                <button id="themeToggleBtn" type="button" aria-label="Toggle Light and Dark Mode"
+                    title="Switch Light / Dark Theme"
+                    class="inline-flex items-center gap-2 px-3 py-2.5 rounded-xl bg-surfaceVariant hover:bg-tealContainer text-onSurfaceVariant hover:text-onTealContainer border border-outlineVariant text-xs font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-tealPrimary">
+                    <svg id="sunIcon" class="w-4 h-4 hidden text-tealPrimary" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <svg id="moonIcon" class="w-4 h-4 text-tealPrimary" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <span id="themeToggleText" class="hidden sm:inline">Dark</span>
+                </button>
+
+                <!-- Warm Coral Primary CTA -->
+                <a href="#waitlist"
+                    class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-coralTertiary text-onCoralTertiary font-display font-bold text-xs sm:text-sm shadow-coral-glow hover:opacity-95 active:scale-[0.98] transition-all duration-200">
+                    <span>Get Early Access</span>
+                    <svg class="w-4 h-4 hidden sm:inline" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2.4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- ======================================================================
+         2. HERO SECTION (2-COLUMN ASYMMETRIC SPLIT + FLOATING ORBS)
+         ====================================================================== -->
+        <section
+            class="relative aurora-surface clinical-dot-grid overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-outlineVariant">
+
+            <!-- Floating Organic Ambient Light Orbs (Pure Clinical Teal & Aqua Mist) -->
+            <div aria-hidden="true"
+                class="orb-float-1 pointer-events-none absolute -top-20 -left-20 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-tealContainer/80 dark:bg-tealContainer/40 blur-3xl">
+            </div>
+            <div aria-hidden="true"
+                class="orb-float-2 pointer-events-none absolute top-1/3 -right-24 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full bg-tealPrimary/15 dark:bg-tealPrimary/20 blur-3xl">
+            </div>
+            <div aria-hidden="true"
+                class="pointer-events-none absolute -bottom-24 left-1/3 w-72 h-72 rounded-full bg-coralContainer/45 dark:bg-coralContainer/20 blur-3xl">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                    <!-- LEFT COLUMN (6 Cols on Desktop): Executive Value Proposition, CTAs & 3-Stat Clinical Trust Bar -->
+                    <div class="lg:col-span-6 flex flex-col items-start text-left">
+
+                        <!-- Animated Status Pill Badge (Aqua Mist TealContainer + Tiny Mint Live Dot) -->
+                        <div
+                            class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-tealContainer text-onTealContainer border border-tealPrimary/30 shadow-sm mb-5">
+                            <span class="relative flex h-2.5 w-2.5">
+                                <span
+                                    class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-mintSecondary opacity-80"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-mintSecondary"></span>
+                            </span>
+                            <span class="text-xs sm:text-sm font-bold tracking-wide">
+                                Launching in 90 Days &bull; Starting Across West Bengal
+                            </span>
+                        </div>
+
+                        <!-- Mobile / Tablet Domain Badge -->
+                        <div class="xl:hidden mb-4">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-tealContainer text-onTealContainer border border-tealPrimary/20">
+                                www.physioconnect.online
+                            </span>
+                        </div>
+
+                        <!-- Bold Display Headline -->
+                        <h1
+                            class="font-display font-extrabold text-3xl sm:text-5xl xl:text-[3.35rem] tracking-tight text-onAppBg leading-[1.12] mb-5">
+                            Clinical-Grade Physiotherapy, <br class="hidden sm:inline" />
+                            <span class="headline-gradient">Delivered to Your Doorstep.</span>
+                        </h1>
+
+                        <!-- Authoritative PhysioConnect Description -->
+                        <p class="text-base sm:text-lg text-onSurfaceVariant leading-relaxed max-w-xl mb-8">
+                            <strong class="text-onAppBg font-semibold">PhysioConnect</strong> connects patients
+                            recovering at home with degree-verified, background-checked physiotherapists—backed by <span
+                                class="text-tealPrimary font-semibold">4-digit PIN session verification</span>, private
+                            clinical progress records, and transparent <span
+                                class="text-tealPrimary font-semibold">pay-after-visit care</span> without hospital
+                            queues or travel strain.
+                        </p>
+
+                        <!-- Dual CTA Buttons -->
+                        <div
+                            class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-9">
+                            <a href="#waitlist"
+                                class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-coralTertiary text-onCoralTertiary font-display font-bold text-sm sm:text-base shadow-coral-glow hover:opacity-95 active:scale-[0.98] transition-all">
+                                <span>Join Priority Waitlist</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                                </svg>
+                            </a>
+
+                            <a href="#categories"
+                                class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-tealContainer hover:bg-tealPrimary text-onTealContainer hover:text-onTealPrimary border border-tealPrimary/25 font-display font-bold text-sm sm:text-base transition-all">
+                                <span>Explore Specialties</span>
+                            </a>
+                        </div>
+
+                        <!-- Clean 3-Stat Clinical Trust Bar -->
+                        <div
+                            class="w-full max-w-xl grid grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-outlineVariant">
+                            <div
+                                class="rounded-2xl bg-surface/85 dark:bg-surfaceVariant/75 border border-outlineVariant p-3.5 sm:p-4 shadow-sm">
+                                <span
+                                    class="block font-mono font-extrabold text-lg sm:text-2xl text-tealPrimary tracking-tight">
+                                    45&ndash;60 Min
+                                </span>
+                                <span class="block text-[11px] sm:text-xs font-semibold text-onSurfaceVariant mt-1">
+                                    1-on-1 Sessions
+                                </span>
+                            </div>
+
+                            <div
+                                class="rounded-2xl bg-surface/85 dark:bg-surfaceVariant/75 border border-outlineVariant p-3.5 sm:p-4 shadow-sm">
+                                <span
+                                    class="block font-mono font-extrabold text-lg sm:text-2xl text-tealPrimary tracking-tight">
+                                    100%
+                                </span>
+                                <span class="block text-[11px] sm:text-xs font-semibold text-onSurfaceVariant mt-1">
+                                    Degree-Verified Physios
+                                </span>
+                            </div>
+
+                            <div
+                                class="rounded-2xl bg-surface/85 dark:bg-surfaceVariant/75 border border-outlineVariant p-3.5 sm:p-4 shadow-sm">
+                                <span
+                                    class="block font-mono font-extrabold text-lg sm:text-2xl text-coralTertiary tracking-tight">
+                                    &#8377;0
+                                </span>
+                                <span class="block text-[11px] sm:text-xs font-semibold text-onSurfaceVariant mt-1">
+                                    Advance Payment
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN (6 Cols on Desktop): Executive 90-Day Official Launch & Clinical Assurance Console -->
+                    <div class="lg:col-span-6">
+                        <div
+                            class="rounded-[2rem] glass-tile border border-outlineVariant p-5 sm:p-7 lg:p-8 shadow-elevated-light dark:shadow-elevated-dark relative">
+
+                            <!-- Top Status Bar -->
+                            <div
+                                class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-outlineVariant">
+                                <div class="flex items-center gap-2">
+                                    <span class="relative flex h-2.5 w-2.5">
+                                        <span
+                                            class="pulse-ring absolute inline-flex h-full w-full rounded-full bg-tealPrimary opacity-75"></span>
+                                        <span
+                                            class="relative inline-flex rounded-full h-2.5 w-2.5 bg-tealPrimary"></span>
+                                    </span>
+                                    <span
+                                        class="text-xs font-display font-extrabold uppercase tracking-wider text-tealPrimary">
+                                        Official 3-Month Launch Countdown
+                                    </span>
+                                </div>
+                                <span id="launchTargetLabel"
+                                    class="font-mono text-[11px] sm:text-xs font-semibold text-onSurfaceVariant bg-surfaceVariant dark:bg-surface px-3 py-1 rounded-full border border-outlineVariant">
+                                    Launch Window: 90 Days Remaining
+                                </span>
+                            </div>
+
+                            <!-- Live 90-Day Countdown Timer: 4 Elevated Glassmorphic Tiles (Pure Teal Top Bars) -->
+                            <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 mb-6">
+                                <!-- DAYS -->
+                                <div
+                                    class="rounded-2xl bg-surface dark:bg-surface border border-outlineVariant p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                                    <div class="absolute top-0 inset-x-0 h-1.5 bg-tealPrimary"></div>
+                                    <span id="cd-days"
+                                        class="font-mono font-extrabold text-2xl sm:text-4xl text-tealPrimary tabular-nums tracking-tight mt-0.5">
+                                        90
+                                    </span>
+                                    <span
+                                        class="mt-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-onSurfaceVariant">
+                                        Days
+                                    </span>
+                                </div>
+
+                                <!-- HOURS -->
+                                <div
+                                    class="rounded-2xl bg-surface dark:bg-surface border border-outlineVariant p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                                    <div class="absolute top-0 inset-x-0 h-1.5 bg-tealPrimary"></div>
+                                    <span id="cd-hours"
+                                        class="font-mono font-extrabold text-2xl sm:text-4xl text-onAppBg tabular-nums tracking-tight mt-0.5">
+                                        00
+                                    </span>
+                                    <span
+                                        class="mt-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-onSurfaceVariant">
+                                        Hours
+                                    </span>
+                                </div>
+
+                                <!-- MINUTES -->
+                                <div
+                                    class="rounded-2xl bg-surface dark:bg-surface border border-outlineVariant p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                                    <div class="absolute top-0 inset-x-0 h-1.5 bg-tealPrimary"></div>
+                                    <span id="cd-minutes"
+                                        class="font-mono font-extrabold text-2xl sm:text-4xl text-onAppBg tabular-nums tracking-tight mt-0.5">
+                                        00
+                                    </span>
+                                    <span
+                                        class="mt-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-onSurfaceVariant">
+                                        Minutes
+                                    </span>
+                                </div>
+
+                                <!-- SECONDS -->
+                                <div
+                                    class="rounded-2xl bg-surface dark:bg-surface border border-outlineVariant p-3 sm:p-4 flex flex-col items-center justify-center relative overflow-hidden shadow-sm">
+                                    <div class="absolute top-0 inset-x-0 h-1.5 bg-coralTertiary"></div>
+                                    <span id="cd-seconds"
+                                        class="font-mono font-extrabold text-2xl sm:text-4xl text-coralTertiary tabular-nums tracking-tight mt-0.5">
+                                        00
+                                    </span>
+                                    <span
+                                        class="mt-1 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-onSurfaceVariant">
+                                        Seconds
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Launch Readiness Progress Bar (Strictly Clinical Teal) -->
+                            <div
+                                class="p-4 rounded-2xl bg-surfaceVariant/75 dark:bg-surface border border-outlineVariant mb-6">
+                                <div
+                                    class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold mb-2">
+                                    <span class="text-onAppBg flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-mintSecondary"></span>
+                                        84% Complete &bull; Clinical Credentialing &amp; Platform QA
+                                    </span>
+                                    <span class="font-mono font-bold text-tealPrimary">84%</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-outlineVariant/60 overflow-hidden">
+                                    <div class="h-full rounded-full teal-bar-gradient transition-all duration-700"
+                                        style="width: 84%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Crisp 2x2 Clinical Assurance Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+
+                                <!-- Assurance 1: BPT / MPT Certified -->
+                                <div
+                                    class="p-4 rounded-2xl bg-surface dark:bg-surface border border-outlineVariant flex items-start gap-3.5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-tealContainer text-onTealContainer flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-onAppBg leading-snug">
+                                            BPT / MPT Certified
+                                        </h3>
+                                        <p class="text-xs text-onSurfaceVariant mt-0.5 leading-relaxed">
+                                            License &amp; background verified
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Assurance 2: 4-Digit Session PIN (Aqua Mist TealContainer) -->
+                                <div
+                                    class="p-4 rounded-2xl bg-surface dark:bg-surface border border-outlineVariant flex items-start gap-3.5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-tealContainer text-onTealContainer flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-onAppBg leading-snug">
+                                            4-Digit Session PIN
+                                        </h3>
+                                        <p class="text-xs text-onSurfaceVariant mt-0.5 leading-relaxed">
+                                            Server-verified doorstep entry
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Assurance 3: Private Clinical Logs -->
+                                <div
+                                    class="p-4 rounded-2xl bg-surface dark:bg-surface border border-outlineVariant flex items-start gap-3.5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-tealContainer text-onTealContainer flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-onAppBg leading-snug">
+                                            Private Clinical Logs
+                                        </h3>
+                                        <p class="text-xs text-onSurfaceVariant mt-0.5 leading-relaxed">
+                                            Encrypted ROM &amp; progress tracking
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Assurance 4: Pay After Visit -->
+                                <div
+                                    class="p-4 rounded-2xl bg-surface dark:bg-surface border border-outlineVariant flex items-start gap-3.5">
+                                    <div
+                                        class="w-10 h-10 rounded-xl bg-coralContainer text-onCoralContainer flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.2">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-onAppBg leading-snug">
+                                            Pay After Visit
+                                        </h3>
+                                        <p class="text-xs text-onSurfaceVariant mt-0.5 leading-relaxed">
+                                            Transparent post-session billing
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+         3. INTERACTIVE PHYSIOTHERAPY CATEGORIES & CARE PLAN EXPLORER
+         ====================================================================== -->
+        <section id="categories" class="py-16 sm:py-24 bg-appBg border-b border-outlineVariant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Section Header -->
+                <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                    <span
+                        class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-display font-bold uppercase tracking-wider bg-tealContainer text-onTealContainer mb-4">
+                        6 Clinical Specialties
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-onAppBg tracking-tight mb-4">
+                        Specialized Home Physiotherapy Categories
+                    </h2>
+                    <p class="text-sm sm:text-base text-onSurfaceVariant leading-relaxed">
+                        Select any specialty card below to explore tailored 45&ndash;60 minute doorstep rehabilitation
+                        protocols and transparent care packages launching on <span
+                            class="font-mono font-semibold text-tealPrimary">www.physioconnect.online</span>.
+                    </p>
+                </div>
+
+                <!-- 6 Interactive Category Cards (3x2 Bento Grid) -->
+                <div id="categoriesBentoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JavaScript for rich selection states -->
+                </div>
+
+                <!-- Interactive Care Plan & Recovery Preview Panel -->
+                <div id="care-plans"
+                    class="mt-10 rounded-[2rem] bg-surface dark:bg-surfaceVariant border-2 border-tealPrimary/40 p-6 sm:p-9 shadow-elevated-light dark:shadow-elevated-dark transition-all duration-300">
+
+                    <!-- Dynamic Category Header -->
+                    <div
+                        class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-outlineVariant">
+                        <div class="space-y-2">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-display font-bold bg-tealContainer text-onTealContainer border border-tealPrimary/25">
+                                    Active Care Plan Preview
+                                </span>
+                                <span
+                                    class="font-mono text-xs font-semibold text-tealPrimary bg-surfaceVariant dark:bg-surface px-3 py-1 rounded-full border border-outlineVariant">
+                                    45&ndash;60 Min Home Session Breakdown
+                                </span>
+                            </div>
+                            <h3 id="previewCatTitle"
+                                class="font-display font-extrabold text-xl sm:text-3xl text-onAppBg">
+                                Orthopedic &amp; Joint Pain
+                            </h3>
+                            <p id="previewCatFocus"
+                                class="text-sm sm:text-base text-onSurfaceVariant max-w-3xl leading-relaxed">
+                                Targeted manual mobilization, electro-modality pain relief, and progressive
+                                strengthening for chronic back pain, cervical spondylosis, knee arthritis, and frozen
+                                shoulder.
+                            </p>
+                        </div>
+
+                        <a href="#waitlist"
+                            class="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-coralTertiary text-onCoralTertiary font-display font-bold text-sm shadow-coral-glow hover:opacity-95 transition-all">
+                            <span>Reserve Priority Care</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                stroke-width="2.4">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Typical Session Breakdown Strip -->
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-3 gap-3 py-4 my-4 rounded-2xl bg-surfaceVariant/65 dark:bg-surface px-4 border border-outlineVariant text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-tealPrimary">01.</span>
+                            <span class="text-onSurfaceVariant"><strong class="text-onAppBg">10 Mins:</strong> Vitals,
+                                ROM &amp; Pain Assessment</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-tealPrimary">02.</span>
+                            <span class="text-onSurfaceVariant"><strong class="text-onAppBg">30 Mins:</strong> Hands-On
+                                Manual &amp; Guided Therapy</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono font-bold text-coralTertiary">03.</span>
+                            <span class="text-onSurfaceVariant"><strong class="text-onAppBg">10 Mins:</strong> Home
+                                Drill Log &amp; PIN Sign-Off</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 Clean Plan Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+
+                        <!-- Plan 1: Single Assessment Visit (Soft SurfaceVariant + Teal Accent) -->
+                        <div
+                            class="rounded-2xl bg-surfaceVariant/60 dark:bg-surface border border-outlineVariant p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="text-xs font-display font-bold uppercase tracking-wider text-tealPrimary">Diagnostic
+                                        Start</span>
+                                    <span
+                                        class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-surface dark:bg-surfaceVariant text-onSurface border border-outlineVariant">
+                                        1 Visit
+                                    </span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-lg text-onAppBg mb-2">
+                                    Single Assessment Visit
+                                </h4>
+                                <p id="planSingleDesc" class="text-xs sm:text-sm text-onSurfaceVariant leading-relaxed">
+                                    Complete musculoskeletal evaluation at home, immediate acute pain relief therapy,
+                                    and a personalized daily exercise roadmap.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-5 pt-3 border-t border-outlineVariant flex items-center justify-between text-xs font-semibold text-tealPrimary">
+                                <span>4-Digit PIN Verified</span>
+                                <span>Pay After Visit</span>
+                            </div>
+                        </div>
+
+                        <!-- Plan 2: 5-Day Focused Recovery (Featured Aqua Mist TealContainer + TealPrimary Border) -->
+                        <div
+                            class="rounded-2xl bg-tealContainer/70 dark:bg-tealContainer/45 border-2 border-tealPrimary p-5 flex flex-col justify-between relative shadow-sm">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="text-xs font-display font-bold uppercase tracking-wider text-onTealContainer">Most
+                                        Chosen</span>
+                                    <span
+                                        class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-tealPrimary text-onTealPrimary">
+                                        5 Sessions
+                                    </span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-lg text-onAppBg mb-2">
+                                    5-Day Focused Recovery
+                                </h4>
+                                <p id="planFiveDesc" class="text-xs sm:text-sm text-onSurfaceVariant leading-relaxed">
+                                    Structured 5-day consecutive doorstep therapy targeting rapid inflammation
+                                    reduction, joint mobility, and posture correction.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-5 pt-3 border-t border-tealPrimary/25 flex items-center justify-between text-xs font-bold text-onTealContainer">
+                                <span>Same Dedicated Physio</span>
+                                <span>Pay After Visit</span>
+                            </div>
+                        </div>
+
+                        <!-- Plan 3: 10-Day Complete Rehab (Coral Accent) -->
+                        <div
+                            class="rounded-2xl bg-coralContainer/45 dark:bg-coralContainer/25 border border-coralTertiary/35 p-5 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span
+                                        class="text-xs font-display font-bold uppercase tracking-wider text-coralTertiary">Full
+                                        Restoration</span>
+                                    <span
+                                        class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-coralTertiary text-onCoralTertiary">
+                                        10 Sessions
+                                    </span>
+                                </div>
+                                <h4 class="font-display font-extrabold text-lg text-onAppBg mb-2">
+                                    10-Day Complete Rehab
+                                </h4>
+                                <p id="planTenDesc" class="text-xs sm:text-sm text-onSurfaceVariant leading-relaxed">
+                                    End-to-end functional strength rebuilding, neuromuscular stability milestones, and
+                                    long-term recurrence prevention.
+                                </p>
+                            </div>
+                            <div
+                                class="mt-5 pt-3 border-t border-coralTertiary/25 flex items-center justify-between text-xs font-bold text-coralTertiary">
+                                <span>4-Digit PIN Verified</span>
+                                <span>Pay After Visit</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================================
+         4. HOW PHYSIOCONNECT WORKS (3-STEP VISUAL FLOW)
+         ====================================================================== -->
+        <section id="how-it-works" class="py-16 sm:py-24 bg-surface border-b border-outlineVariant">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <span
+                        class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-display font-bold uppercase tracking-wider bg-tealContainer text-onTealContainer mb-4">
+                        Simple &amp; Secure Workflow
+                    </span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-onAppBg tracking-tight mb-4">
+                        How PhysioConnect Works
+                    </h2>
+                    <p class="text-sm sm:text-base text-onSurfaceVariant">
+                        Designed around patient safety, clinical transparency, and zero-hassle doorstep recovery.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 relative">
+
+                    <!-- Step 1 (Pure Clinical Teal Gradient) -->
+                    <div
+                        class="rounded-3xl bg-surfaceVariant/60 dark:bg-surfaceVariant border border-outlineVariant p-7 relative flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-2xl teal-brand-gradient text-white font-mono font-extrabold text-lg flex items-center justify-center shadow-teal-glow mb-6">
+                                01
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-onAppBg mb-3">
+                                Select Specialty &amp; Care Plan
+                            </h3>
+                            <p class="text-sm text-onSurfaceVariant leading-relaxed">
+                                Choose Single, 5-Day, or 10-Day doorstep therapy tailored to your condition—matched with
+                                a licensed, background-verified specialist near you.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-outlineVariant flex items-center gap-2 text-xs font-semibold text-tealPrimary">
+                            <span class="w-2 h-2 rounded-full bg-tealPrimary"></span>
+                            <span>Flexible Home Time Slots</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 (Pure Clinical Teal Gradient) -->
+                    <div
+                        class="rounded-3xl bg-surfaceVariant/60 dark:bg-surfaceVariant border border-outlineVariant p-7 relative flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-2xl teal-brand-gradient text-white font-mono font-extrabold text-lg flex items-center justify-center shadow-teal-glow mb-6">
+                                02
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-onAppBg mb-3">
+                                Verified Session PIN Security
+                            </h3>
+                            <p class="text-sm text-onSurfaceVariant leading-relaxed">
+                                Receive a server-generated 4-digit PIN to verify your certified physiotherapist at your
+                                door and confirm full session start and completion.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-outlineVariant flex items-center gap-2 text-xs font-semibold text-tealPrimary">
+                            <span class="w-2 h-2 rounded-full bg-tealPrimary"></span>
+                            <span>OTP-Protected Home Entry</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 (Warm Coral Accent) -->
+                    <div
+                        class="rounded-3xl bg-surfaceVariant/60 dark:bg-surfaceVariant border border-outlineVariant p-7 relative flex flex-col justify-between">
+                        <div>
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-coralTertiary text-onCoralTertiary font-mono font-extrabold text-lg flex items-center justify-center shadow-coral-glow mb-6">
+                                03
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-onAppBg mb-3">
+                                Recover &amp; Pay After Visit
+                            </h3>
+                            <p class="text-sm text-onSurfaceVariant leading-relaxed">
+                                Track clinical progress privately with your therapist in-app and pay smoothly after each
+                                completed session—with zero advance lock-in.
+                            </p>
+                        </div>
+                        <div
+                            class="mt-6 pt-4 border-t border-outlineVariant flex items-center gap-2 text-xs font-semibold text-coralTertiary">
+                            <span class="w-2 h-2 rounded-full bg-coralTertiary"></span>
+                            <span>Transparent Post-Session Billing</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+         5. EARLY ACCESS WAITLIST SECTION (SPLIT HIGH-CONTRAST CARD)
+         ====================================================================== -->
+        <section id="waitlist" class="py-16 sm:py-24 aurora-surface relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+                <div
+                    class="rounded-[2rem] bg-surface dark:bg-surfaceVariant border border-outlineVariant shadow-elevated-light dark:shadow-elevated-dark overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+
+                    <!-- Left Accent Panel (5 Cols): Rich Deep Clinical Teal Gradient (#0F766E -> #042F2E) -->
+                    <div
+                        class="lg:col-span-5 teal-brand-gradient text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                        <div aria-hidden="true"
+                            class="absolute -bottom-16 -right-16 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+
+                        <div>
+                            <span
+                                class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold bg-white/15 backdrop-blur-sm border border-white/20 mb-6">
+                                90-DAY LAUNCH PASS
+                            </span>
+                            <h2 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight mb-4">
+                                Unlock Priority Access on Day One.
+                            </h2>
+                            <p class="text-sm sm:text-base opacity-90 leading-relaxed mb-8">
+                                Whether you are seeking pain-free recovery at home or looking to grow your clinical
+                                practice across West Bengal, join our early-access cohort.
+                            </p>
+
+                            <!-- 3 Launch Perks -->
+                            <ul class="space-y-4 text-sm">
+                                <li class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong class="font-display font-bold block">Priority First-Week
+                                            Booking</strong>
+                                        <span class="text-xs opacity-85">Skip the queue with guaranteed morning &amp;
+                                            evening home slots.</span>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong class="font-display font-bold block">Zero Onboarding Fee for Early
+                                            Therapists</strong>
+                                        <span class="text-xs opacity-85">Verified BPT/MPT clinicians keep 100% of
+                                            initial launch visits.</span>
+                                    </div>
+                                </li>
+
+                                <li class="flex items-start gap-3">
+                                    <div
+                                        class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center shrink-0 mt-0.5">
+                                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                            stroke-width="2.5">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <strong class="font-display font-bold block">Direct Launch Alert for
+                                            www.physioconnect.online</strong>
+                                        <span class="text-xs opacity-85">Instant WhatsApp &amp; SMS invite when Android
+                                            &amp; iOS apps go live.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div
+                            class="mt-8 pt-6 border-t border-white/20 flex items-center justify-between text-xs font-mono opacity-90">
+                            <span>www.physioconnect.online</span>
+                            <span>West Bengal Rollout</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Dual-Role Registration Form (7 Cols) -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-center">
+
+                        <!-- Role Toggle Tabs -->
+                        <div class="p-1.5 rounded-2xl bg-surfaceVariant dark:bg-surface border border-outlineVariant grid grid-cols-1 sm:grid-cols-2 gap-1.5 mb-7"
+                            role="tablist">
+                            <button id="rolePatientTab" type="button" role="tab" aria-selected="true"
+                                class="py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 bg-tealPrimary text-onTealPrimary shadow-sm">
+                                I Need Physiotherapy (Patient)
+                            </button>
+                            <button id="rolePartnerTab" type="button" role="tab" aria-selected="false"
+                                class="py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 text-onSurfaceVariant hover:text-onAppBg">
+                                I Am a Physiotherapist (Partner)
+                            </button>
+                        </div>
+
+                        <!-- Form Container -->
+                        <form id="earlyAccessForm" class="space-y-4" novalidate>
+                            <div>
+                                <label for="inputFullName"
+                                    class="block text-xs font-display font-bold uppercase tracking-wider text-onSurfaceVariant mb-1.5">
+                                    Full Name *
+                                </label>
+                                <input id="inputFullName" type="text" required placeholder="e.g., Ritwik Chatterjee"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-surfaceVariant/70 dark:bg-surface border border-outline focus:border-tealPrimary focus:ring-2 focus:ring-tealPrimary/25 text-sm text-onAppBg placeholder:text-onSurfaceVariant/60 outline-none transition-all" />
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="inputWhatsapp"
+                                        class="block text-xs font-display font-bold uppercase tracking-wider text-onSurfaceVariant mb-1.5">
+                                        Phone / WhatsApp Number *
+                                    </label>
+                                    <input id="inputWhatsapp" type="tel" required placeholder="+91 98XXX XXXXX"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-surfaceVariant/70 dark:bg-surface border border-outline focus:border-tealPrimary focus:ring-2 focus:ring-tealPrimary/25 text-sm font-mono text-onAppBg placeholder:text-onSurfaceVariant/60 outline-none transition-all" />
+                                </div>
+
+                                <div>
+                                    <label for="inputCity"
+                                        class="block text-xs font-display font-bold uppercase tracking-wider text-onSurfaceVariant mb-1.5">
+                                        City / Area *
+                                    </label>
+                                    <select id="inputCity"
+                                        class="w-full px-4 py-3.5 rounded-xl bg-surfaceVariant/70 dark:bg-surface border border-outline focus:border-tealPrimary focus:ring-2 focus:ring-tealPrimary/25 text-sm text-onAppBg outline-none transition-all">
+                                        <option value="Kolkata">Kolkata</option>
+                                        <option value="Howrah">Howrah</option>
+                                        <option value="Siliguri">Siliguri</option>
+                                        <option value="Durgapur">Durgapur</option>
+                                        <option value="Asansol">Asansol</option>
+                                        <option value="Other (West Bengal)">Other (West Bengal)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label id="labelSpecialtyDropdown" for="inputSpecialty"
+                                    class="block text-xs font-display font-bold uppercase tracking-wider text-onSurfaceVariant mb-1.5">
+                                    Specialty / Care Interest
+                                </label>
+                                <select id="inputSpecialty"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-surfaceVariant/70 dark:bg-surface border border-outline focus:border-tealPrimary focus:ring-2 focus:ring-tealPrimary/25 text-sm text-onAppBg outline-none transition-all">
+                                    <option value="Orthopedic & Joint Pain">Orthopedic &amp; Joint Pain</option>
+                                    <option value="Post-Surgery Rehabilitation">Post-Surgery Rehabilitation</option>
+                                    <option value="Neuro Physiotherapy">Neuro Physiotherapy</option>
+                                    <option value="Sports Injury & Mobility">Sports Injury &amp; Mobility</option>
+                                    <option value="Geriatric & Elderly Care">Geriatric &amp; Elderly Care</option>
+                                    <option value="Women's Health & Ergonomics">Women's Health &amp; Ergonomics</option>
+                                </select>
+                            </div>
+
+                            <!-- Inline Validation Message (Zero alert()) -->
+                            <div id="validationAlert"
+                                class="hidden p-3.5 rounded-xl bg-errorContainer text-onErrorContainer text-xs sm:text-sm font-semibold flex items-center gap-2">
+                                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2.3">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                <span id="validationAlertMsg">Please enter your Full Name and Phone / WhatsApp
+                                    Number.</span>
+                            </div>
+
+                            <!-- Warm Coral Submit CTA -->
+                            <button type="submit"
+                                class="w-full py-4 px-6 rounded-2xl bg-coralTertiary text-onCoralTertiary font-display font-bold text-sm sm:text-base shadow-coral-glow hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2.5">
+                                <span id="formSubmitLabel">Reserve My Patient Priority Pass</span>
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2.4">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                                </svg>
+                            </button>
+                        </form>
+
+                        <!-- Celebratory Inline Confirmation Card with Unique Priority Pass ID (Aqua Mist TealContainer) -->
+                        <div id="confirmationCard"
+                            class="hidden animate-pop-in rounded-2xl bg-tealContainer text-onTealContainer border-2 border-tealPrimary p-6 sm:p-7 text-center space-y-4">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-tealPrimary text-onTealPrimary mx-auto flex items-center justify-center shadow-md">
+                                <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2.6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+
+                            <div
+                                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface text-onSurface border border-tealPrimary/40 font-mono text-xs sm:text-sm font-extrabold shadow-sm">
+                                <span>PRIORITY PASS ID:</span>
+                                <span id="generatedPassId" class="text-tealPrimary">#PC-2026-841</span>
+                            </div>
+
+                            <h3 id="confirmTitle" class="font-display font-extrabold text-xl sm:text-2xl">
+                                You&rsquo;re Verified on the Early Access List!
+                            </h3>
+
+                            <p id="confirmBody" class="text-xs sm:text-sm max-w-md mx-auto leading-relaxed opacity-90">
+                                We have reserved your priority slot for <strong>Kolkata</strong>. Look out for your
+                                official launch invite on WhatsApp when <strong>www.physioconnect.online</strong> goes
+                                live.
+                            </p>
+
+                            <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                                <button id="copyPassBtn" type="button"
+                                    class="px-4 py-2.5 rounded-xl bg-tealPrimary text-onTealPrimary font-display font-bold text-xs hover:opacity-95 transition-opacity">
+                                    Copy Pass ID
+                                </button>
+                                <button id="registerAnotherBtn" type="button"
+                                    class="px-4 py-2.5 rounded-xl bg-surface text-onSurface border border-outlineVariant font-display font-bold text-xs hover:bg-surfaceVariant transition-colors">
+                                    Register Another
+                                </button>
+                            </div>
+                            <p id="copyFeedback" class="hidden font-mono text-[11px] font-bold text-tealPrimary">
+                                Pass ID copied to clipboard!
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================================
+       6. CLEAN GROUNDED FOOTER
+       ======================================================================== -->
+    <footer class="bg-surface border-t border-outlineVariant py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                <!-- Brand & Domain -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl teal-brand-gradient text-white flex items-center justify-center">
+                        <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28C22.6274 28 28 22.6274 28 16"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+                            <path d="M8.5 16.5H12L14 11.5L17.2 20.5L19.5 15H23.5" stroke="currentColor"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="font-display font-extrabold text-base text-onAppBg">
+                            PhysioConnect &bull; <span
+                                class="font-mono text-sm text-tealPrimary">www.physioconnect.online</span>
+                        </p>
+                        <p class="text-xs text-onSurfaceVariant">
+                            Clinical-Grade Doorstep Physiotherapy &bull; Launching Across West Bengal
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Android & iOS Coming Soon Badges (Pure Clinical Teal Icons) -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5">
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surfaceVariant text-onSurfaceVariant border border-outlineVariant text-xs font-display font-semibold">
+                        <svg class="w-4 h-4 text-tealPrimary" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396" />
+                        </svg>
+                        Android Coming Soon
+                    </span>
+
+                    <span
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surfaceVariant text-onSurfaceVariant border border-outlineVariant text-xs font-display font-semibold">
+                        <svg class="w-4 h-4 text-tealPrimary" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3" />
+                        </svg>
+                        iOS Coming Soon
+                    </span>
+                </div>
+            </div>
+
+            <div
+                class="mt-8 pt-6 border-t border-outlineVariant flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-onSurfaceVariant">
+                <p>&copy; 2026 PhysioConnect. All rights reserved.</p>
+                <p>Verified Home Physiotherapy &bull; 4-Digit PIN Security &bull; Pay After Visit</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================
+       VANILLA JAVASCRIPT: THEME TOGGLE, 90-DAY TIMER, APP PREVIEW, CATEGORIES, WAITLIST
+       ======================================================================== -->
+    <script>
+            (function () {
+                'use strict';
+
+                /* ----------------------------------------------------------------------
+                   1. LIGHT / DARK THEME TOGGLE
+                   ---------------------------------------------------------------------- */
+                const htmlRoot = document.documentElement;
+                const themeToggleBtn = document.getElementById('themeToggleBtn');
+                const sunIcon = document.getElementById('sunIcon');
+                const moonIcon = document.getElementById('moonIcon');
+                const themeToggleText = document.getElementById('themeToggleText');
+
+                function setTheme(mode) {
+                    if (mode === 'dark') {
+                        htmlRoot.classList.add('dark');
+                        sunIcon.classList.remove('hidden');
+                        moonIcon.classList.add('hidden');
+                        themeToggleText.textContent = 'Light';
+                    } else {
+                        htmlRoot.classList.remove('dark');
+                        sunIcon.classList.add('hidden');
+                        moonIcon.classList.remove('hidden');
+                        themeToggleText.textContent = 'Dark';
+                    }
+                    try {
+                        localStorage.setItem('physioconnect_ui_theme', mode);
+                    } catch (e) { }
+                }
+
+                let initialTheme = 'light';
+                try {
+                    const stored = localStorage.getItem('physioconnect_ui_theme');
+                    if (stored === 'dark' || stored === 'light') {
+                        initialTheme = stored;
+                    }
+                } catch (e) { }
+                setTheme(initialTheme);
+
+                themeToggleBtn.addEventListener('click', function () {
+                    setTheme(htmlRoot.classList.contains('dark') ? 'light' : 'dark');
+                });
+
+                /* ----------------------------------------------------------------------
+                   2. LIVE 90-DAY (3-MONTH) COUNTDOWN TIMER (PERSISTED IN LOCALSTORAGE)
+                   ---------------------------------------------------------------------- */
+                const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+                const TIMER_STORAGE_KEY = 'physioconnect_90d_launch_target_v2';
+                let targetMs = null;
+
+                try {
+                    const saved = localStorage.getItem(TIMER_STORAGE_KEY);
+                    if (saved && Number(saved) > Date.now()) {
+                        targetMs = Number(saved);
+                    } else {
+                        targetMs = Date.now() + NINETY_DAYS_MS;
+                        localStorage.setItem(TIMER_STORAGE_KEY, String(targetMs));
+                    }
+                } catch (e) {
+                    targetMs = Date.now() + NINETY_DAYS_MS;
+                }
+
+                const launchTargetLabel = document.getElementById('launchTargetLabel');
+                try {
+                    const dateStr = new Date(targetMs).toLocaleDateString('en-IN', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric'
+                    });
+                    launchTargetLabel.textContent = `Target Launch: ${dateStr}`;
+                } catch (e) { }
+
+                const cdDays = document.getElementById('cd-days');
+                const cdHours = document.getElementById('cd-hours');
+                const cdMinutes = document.getElementById('cd-minutes');
+                const cdSeconds = document.getElementById('cd-seconds');
+
+                function pad2(val) {
+                    return String(Math.max(0, val)).padStart(2, '0');
+                }
+
+                function tickCountdown() {
+                    let remaining = Math.max(0, targetMs - Date.now());
+                    const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+                    remaining -= days * (1000 * 60 * 60 * 24);
+                    const hours = Math.floor(remaining / (1000 * 60 * 60));
+                    remaining -= hours * (1000 * 60 * 60);
+                    const minutes = Math.floor(remaining / (1000 * 60));
+                    remaining -= minutes * (1000 * 60);
+                    const seconds = Math.floor(remaining / 1000);
+
+                    cdDays.textContent = pad2(days);
+                    cdHours.textContent = pad2(hours);
+                    cdMinutes.textContent = pad2(minutes);
+                    cdSeconds.textContent = pad2(seconds);
+                }
+
+                tickCountdown();
+                setInterval(tickCountdown, 1000);
+
+                /* ----------------------------------------------------------------------
+                   3. INTERACTIVE PHYSIOTHERAPY CATEGORIES & CARE PLAN EXPLORER
+                   ---------------------------------------------------------------------- */
+                const specialties = [
+                    {
+                        id: 'ortho-joint',
+                        title: 'Orthopedic & Joint Pain',
+                        subtitle: 'Back, Neck, Knee, Frozen Shoulder, Arthritis',
+                        focus: 'Targeted manual mobilization, electro-modality pain relief, and progressive strengthening for chronic back pain, cervical spondylosis, knee arthritis, and frozen shoulder.',
+                        plans: {
+                            single: 'Complete musculoskeletal evaluation at home, immediate acute pain relief therapy, and a personalized daily exercise roadmap.',
+                            five: 'Structured 5-day consecutive doorstep therapy targeting rapid inflammation reduction, joint mobility, and posture correction.',
+                            ten: 'End-to-end functional strength rebuilding, neuromuscular stability milestones, and long-term recurrence prevention.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>`
+                    },
+                    {
+                        id: 'post-surgery',
+                        title: 'Post-Surgery Rehabilitation',
+                        subtitle: 'ACL, Joint Replacement, Spine & Fracture Recovery',
+                        focus: 'Surgeon-protocol aligned bedside rehabilitation for Total Knee Replacement (TKR), Hip Replacement, ACL reconstruction, spine surgery, and post-cast fracture stiffness.',
+                        plans: {
+                            single: 'Post-operative swelling check, safe weight-bearing assessment, and gentle passive-to-active range-of-motion onboarding.',
+                            five: '5-day early-phase flexion/extension restoration, scar-tissue mobilization, and assisted walker/cane gait training.',
+                            ten: '10-day progressive quadriceps & hip strengthening, stair-climbing confidence, and independent daily mobility.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>`
+                    },
+                    {
+                        id: 'neuro-physio',
+                        title: 'Neuro Physiotherapy',
+                        subtitle: "Stroke Recovery, Paralysis, Parkinson's & Balance Therapy",
+                        focus: 'Compassionate, neuro-plasticity driven motor retraining for post-stroke hemiplegia, facial/limb paralysis, Parkinson’s rigidity, and vestibular balance disorders.',
+                        plans: {
+                            single: 'Comprehensive neurological motor & tone evaluation, spasticity management, and safe caregiver transfer training.',
+                            five: '5-day task-specific upper/lower limb neuro-facilitation, sitting balance, and coordination drills at home.',
+                            ten: '10-day intensive gait re-education, neuro-muscular control, and functional independence training.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>`
+                    },
+                    {
+                        id: 'sports-injury',
+                        title: 'Sports Injury & Mobility',
+                        subtitle: 'Muscle Tears, Sprains, Athletic Conditioning',
+                        focus: 'Evidence-based soft-tissue recovery, kinesio-taping, myofascial release, and dynamic joint conditioning for ligament sprains, hamstring tears, and tendonitis.',
+                        plans: {
+                            single: 'Acute sports injury triage, inflammation control, kinesio-taping, and biomechanical load modification.',
+                            five: '5-day accelerated tissue healing combining isometric loading, deep-tissue release, and flexibility drills.',
+                            ten: '10-day plyometric stability, proprioception, and sport-specific return-to-play conditioning.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>`
+                    },
+                    {
+                        id: 'geriatric-care',
+                        title: 'Geriatric & Elderly Care',
+                        subtitle: 'Fall Prevention, Mobility Support, Strength Maintenance',
+                        focus: 'Gentle, patient-paced doorstep therapy tailored for older adults to prevent falls, improve balance, ease age-related stiffness, and maintain active independence.',
+                        plans: {
+                            single: 'Home fall-risk & balance screening with gentle chair-to-stand transfer coaching for seniors.',
+                            five: '5-day low-impact joint lubrication, walking-aid optimization, and stamina building at home.',
+                            ten: '10-day senior vitality program for steady gait, lower-limb strength, and confident daily walking.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>`
+                    },
+                    {
+                        id: 'womens-ergonomics',
+                        title: "Women's Health & Ergonomics",
+                        subtitle: 'Prenatal/Postnatal Care, Sciatica & Posture Correction',
+                        focus: 'Discreet, supportive home physiotherapy for prenatal pelvic comfort, postnatal core & diastasis recti recovery, sciatica relief, and WFH spinal ergonomics.',
+                        plans: {
+                            single: 'Core & pelvic alignment evaluation or ergonomic desk-posture relief consultation at home.',
+                            five: '5-day guided diaphragmatic breathing, core stabilization, and upper-back tension release.',
+                            ten: '10-day restorative postnatal rehabilitation or spinal ergonomics program for lasting strength.'
+                        },
+                        icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-3.5 0-6 2.5-6 6 0 3.5 6 9 6 9s6-5.5 6-9c0-3.5-2.5-6-6-6z" />
+                </svg>`
+                    }
+                ];
+
+                let activeSpecialtyId = specialties[0].id;
+                const bentoGrid = document.getElementById('categoriesBentoGrid');
+                const previewCatTitle = document.getElementById('previewCatTitle');
+                const previewCatFocus = document.getElementById('previewCatFocus');
+                const planSingleDesc = document.getElementById('planSingleDesc');
+                const planFiveDesc = document.getElementById('planFiveDesc');
+                const planTenDesc = document.getElementById('planTenDesc');
+                const inputSpecialty = document.getElementById('inputSpecialty');
+
+                function selectSpecialty(id) {
+                    activeSpecialtyId = id;
+                    const item = specialties.find(s => s.id === id) || specialties[0];
+
+                    previewCatTitle.textContent = item.title;
+                    previewCatFocus.textContent = item.focus;
+                    planSingleDesc.textContent = item.plans.single;
+                    planFiveDesc.textContent = item.plans.five;
+                    planTenDesc.textContent = item.plans.ten;
+
+                    if (inputSpecialty) {
+                        inputSpecialty.value = item.title;
+                    }
+
+                    renderBentoGrid();
+                }
+
+                function renderBentoGrid() {
+                    bentoGrid.innerHTML = specialties.map(item => {
+                        const isSelected = item.id === activeSpecialtyId;
+                        const cardBorder = isSelected
+                            ? 'border-2 border-tealPrimary ring-4 ring-tealPrimary/10 bg-surface dark:bg-surfaceVariant'
+                            : 'border border-outlineVariant bg-surface dark:bg-surfaceVariant/85 hover:border-tealPrimary/55';
+
+                        return `
+            <button
+              type="button"
+              data-spec-id="${item.id}"
+              class="bento-card text-left w-full rounded-3xl p-6 shadow-elevated-light dark:shadow-elevated-dark flex flex-col justify-between focus:outline-none ${cardBorder}"
+            >
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="w-12 h-12 rounded-2xl bg-tealContainer text-onTealContainer flex items-center justify-center shrink-0">
+                    ${item.icon}
+                  </div>
+                  ${isSelected
+                                ? `<span class="px-3 py-1 rounded-full text-[11px] font-display font-bold bg-tealPrimary text-onTealPrimary">Active Plan</span>`
+                                : `<span class="px-3 py-1 rounded-full text-[11px] font-display font-semibold bg-surfaceVariant dark:bg-surface text-onSurfaceVariant">Explore Plans</span>`
+                            }
+                </div>
+
+                <h3 class="font-display font-extrabold text-lg sm:text-xl text-onAppBg mb-1.5">
+                  ${item.title}
+                </h3>
+
+                <p class="text-xs font-semibold text-tealPrimary mb-3">
+                  ${item.subtitle}
+                </p>
+
+                <p class="text-xs sm:text-sm text-onSurfaceVariant leading-relaxed">
+                  ${item.focus}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-outlineVariant flex items-center justify-between text-xs font-semibold text-onSurfaceVariant">
+                <span>Single &bull; 5-Day &bull; 10-Day</span>
+                <span class="text-tealPrimary font-bold">&rarr;</span>
+              </div>
+            </button>
+          `;
+                    }).join('');
+
+                    document.querySelectorAll('[data-spec-id]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            selectSpecialty(btn.getAttribute('data-spec-id'));
+                        });
+                    });
+                }
+
+                renderBentoGrid();
+
+                /* ----------------------------------------------------------------------
+                   5. EARLY ACCESS DUAL-ROLE REGISTRATION & PRIORITY PASS GENERATOR
+                   ---------------------------------------------------------------------- */
+                let selectedRole = 'patient';
+                const rolePatientTab = document.getElementById('rolePatientTab');
+                const rolePartnerTab = document.getElementById('rolePartnerTab');
+                const labelSpecialtyDropdown = document.getElementById('labelSpecialtyDropdown');
+                const formSubmitLabel = document.getElementById('formSubmitLabel');
+
+                const earlyAccessForm = document.getElementById('earlyAccessForm');
+                const validationAlert = document.getElementById('validationAlert');
+                const validationAlertMsg = document.getElementById('validationAlertMsg');
+                const confirmationCard = document.getElementById('confirmationCard');
+                const generatedPassId = document.getElementById('generatedPassId');
+                const confirmTitle = document.getElementById('confirmTitle');
+                const confirmBody = document.getElementById('confirmBody');
+                const copyPassBtn = document.getElementById('copyPassBtn');
+                const copyFeedback = document.getElementById('copyFeedback');
+                const registerAnotherBtn = document.getElementById('registerAnotherBtn');
+
+                function switchRoleTab(role) {
+                    selectedRole = role;
+                    validationAlert.classList.add('hidden');
+
+                    if (role === 'patient') {
+                        rolePatientTab.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 bg-tealPrimary text-onTealPrimary shadow-sm';
+                        rolePatientTab.setAttribute('aria-selected', 'true');
+                        rolePartnerTab.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 text-onSurfaceVariant hover:text-onAppBg';
+                        rolePartnerTab.setAttribute('aria-selected', 'false');
+
+                        labelSpecialtyDropdown.textContent = 'Specialty / Care Interest';
+                        formSubmitLabel.textContent = 'Reserve My Patient Priority Pass';
+                    } else {
+                        rolePartnerTab.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 bg-tealPrimary text-onTealPrimary shadow-sm';
+                        rolePartnerTab.setAttribute('aria-selected', 'true');
+                        rolePatientTab.className = 'py-3 px-4 rounded-xl text-xs sm:text-sm font-display font-bold transition-all duration-200 text-onSurfaceVariant hover:text-onAppBg';
+                        rolePatientTab.setAttribute('aria-selected', 'false');
+
+                        labelSpecialtyDropdown.textContent = 'Primary Clinical Specialization';
+                        formSubmitLabel.textContent = 'Apply as Partner Physiotherapist';
+                    }
+                }
+
+                rolePatientTab.addEventListener('click', () => switchRoleTab('patient'));
+                rolePartnerTab.addEventListener('click', () => switchRoleTab('partner'));
+
+                earlyAccessForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const fullName = document.getElementById('inputFullName').value.trim();
+                    const whatsapp = document.getElementById('inputWhatsapp').value.trim();
+                    const city = document.getElementById('inputCity').value;
+                    const specialty = inputSpecialty.value;
+
+                    if (!fullName || !whatsapp) {
+                        validationAlertMsg.textContent = 'Please enter your Full Name and Phone / WhatsApp Number to continue.';
+                        validationAlert.classList.remove('hidden');
+                        return;
+                    }
+
+                    validationAlert.classList.add('hidden');
+
+                    // Generate a realistic Priority Pass ID (e.g., #PC-2026-841)
+                    const randomNum = Math.floor(100 + Math.random() * 900);
+                    const passCode = `#PC-2026-${randomNum}`;
+                    generatedPassId.textContent = passCode;
+
+                    try {
+                        const list = JSON.parse(localStorage.getItem('physioconnect_early_access_v2') || '[]');
+                        list.push({
+                            passCode,
+                            role: selectedRole,
+                            fullName,
+                            whatsapp,
+                            city,
+                            specialty,
+                            createdAt: new Date().toISOString()
+                        });
+                        localStorage.setItem('physioconnect_early_access_v2', JSON.stringify(list));
+                    } catch (err) { }
+
+                    if (selectedRole === 'patient') {
+                        confirmTitle.textContent = `Welcome, ${fullName}! Your Priority Pass is Active.`;
+                        confirmBody.innerHTML = `We have reserved first-week home visit access in <strong>${city}</strong> (${specialty}). Your WhatsApp invite will be sent to <strong>${whatsapp}</strong> when <strong>www.physioconnect.online</strong> launches.`;
+                    } else {
+                        confirmTitle.textContent = `Partner Application Logged, Dr. ${fullName}!`;
+                        confirmBody.innerHTML = `Thank you for registering as a Partner Physiotherapist in <strong>${city}</strong> (${specialty}). Our clinical verification team will message <strong>${whatsapp}</strong> with zero-fee onboarding details.`;
+                    }
+
+                    copyFeedback.classList.add('hidden');
+                    earlyAccessForm.classList.add('hidden');
+                    confirmationCard.classList.remove('hidden');
+                });
+
+                // Clipboard Copy using reliable execCommand fallback
+                copyPassBtn.addEventListener('click', function () {
+                    const textToCopy = generatedPassId.textContent;
+                    const tempInput = document.createElement('input');
+                    tempInput.value = textToCopy;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    try {
+                        document.execCommand('copy');
+                        copyFeedback.classList.remove('hidden');
+                    } catch (err) { }
+                    document.body.removeChild(tempInput);
+                });
+
+                registerAnotherBtn.addEventListener('click', function () {
+                    earlyAccessForm.reset();
+                    confirmationCard.classList.add('hidden');
+                    earlyAccessForm.classList.remove('hidden');
+                });
+            })();
+    </script>
+</body>
+
+</html>
