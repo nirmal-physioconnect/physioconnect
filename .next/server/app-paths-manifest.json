@@ -1,0 +1,4 @@
+{
+  "/api/waitlist/highlights/route": "app/api/waitlist/highlights/route.js",
+  "/page": "app/page.js"
+}
