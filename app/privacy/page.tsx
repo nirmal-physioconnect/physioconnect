@@ -1,11 +1,14 @@
+
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
       <div className="container legal-content">
         <Link href="/" className="legal-back">
-          ← Back to PhysioConnect
+          <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
+          <span>Back to PhysioConnect</span>
         </Link>
 
         <span className="section-kicker">YOUR PRIVACY</span>
@@ -27,9 +30,9 @@ export default function PrivacyPage() {
         <h2>Cookies and local storage</h2>
         <p>
           Essential preferences support the website and theme. Optional
-          analytics or marketing technologies should only be activated after you
-          provide the relevant consent. This starter does not load third-party
-          analytics or advertising scripts.
+          analytics or marketing technologies should only be activated after
+          you provide the relevant consent. This starter does not load
+          third-party analytics or advertising scripts.
         </p>
 
         <h2>Your choices</h2>
@@ -41,8 +44,9 @@ export default function PrivacyPage() {
 
         <h2>Contact</h2>
         <p>
-          Replace this section with PhysioConnect&apos;s official privacy
-          contact and legal entity details before production launch.
+          <a href="mailto:nirmalphysioconnect@gmail.com">
+            nirmalphysioconnect@gmail.com
+          </a>
         </p>
       </div>
     </main>
