@@ -1,9 +1,9 @@
 {
-  "/_not-found/page": "app/_not-found/page.js",
-  "/api/waitlist/route": "app/api/waitlist/route.js",
   "/robots.txt/route": "app/robots.txt/route.js",
   "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/waitlist/route": "app/api/waitlist/route.js",
   "/api/waitlist/highlights/route": "app/api/waitlist/highlights/route.js",
-  "/page": "app/page.js",
-  "/privacy/page": "app/privacy/page.js"
+  "/privacy/page": "app/privacy/page.js",
+  "/page": "app/page.js"
 }
