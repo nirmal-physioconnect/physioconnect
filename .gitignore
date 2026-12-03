@@ -1,4 +1,4 @@
-.DS_Store
+
 
 # Dependencies
 /node_modules
@@ -17,6 +17,17 @@
 
 # Production
 /dist/
+
+# Cloudflare OpenNext
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Environment safety
+.env.production
+.env.development
+.env.test
 
 # Environment variables and secrets
 .env

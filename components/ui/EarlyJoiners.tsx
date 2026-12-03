@@ -11,7 +11,6 @@ import {
   UserRound,
 } from "lucide-react";
 
-// @ts-expect-error CSS imports are handled by the framework bundler.
 import "@/components/ui/early-joiners.css";
 
 

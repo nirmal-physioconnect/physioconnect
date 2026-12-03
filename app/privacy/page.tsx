@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
@@ -6,18 +7,23 @@ export default function PrivacyPage() {
         <Link href="/" className="legal-back">
           ← Back to PhysioConnect
         </Link>
+
         <span className="section-kicker">YOUR PRIVACY</span>
+
         <h1>Privacy policy</h1>
+
         <p>
           This starter privacy notice is a placeholder and must be reviewed and
           completed by PhysioConnect before launch.
         </p>
+
         <h2>Information you submit</h2>
         <p>
           If you join the waitlist, we collect the name, phone number, city,
           role and care interest you submit. The information is sent to the
           waitlist service configured by PhysioConnect.
         </p>
+
         <h2>Cookies and local storage</h2>
         <p>
           Essential preferences support the website and theme. Optional
@@ -25,16 +31,18 @@ export default function PrivacyPage() {
           provide the relevant consent. This starter does not load third-party
           analytics or advertising scripts.
         </p>
+
         <h2>Your choices</h2>
         <p>
           You can change optional cookie preferences using the cookie settings
           control on the website. Add a verified contact email and applicable
           data-subject request process here before publishing.
         </p>
+
         <h2>Contact</h2>
         <p>
-          Replace this section with PhysioConnect's official privacy contact and
-          legal entity details before production launch.
+          Replace this section with PhysioConnect&apos;s official privacy
+          contact and legal entity details before production launch.
         </p>
       </div>
     </main>

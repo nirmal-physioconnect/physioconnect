@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 
 import {
   CheckCircle2,
@@ -31,6 +31,28 @@ interface WaitlistResponse {
   error?: string;
 }
 
+interface WaitlistPayload {
+  role: Role;
+  name: string;
+  phone: string;
+  city: string;
+  specialty: string;
+  website: string;
+}
+
+// =====================================================
+// Helpers
+// =====================================================
+
+function isValidIndianMobile(phone: string): boolean {
+  const digits = phone.replace(/\D/g, "");
+
+  const mobile =
+    digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+
+  return /^[6-9]\d{9}$/.test(mobile);
+}
+
 // =====================================================
 // Component
 // =====================================================
@@ -43,6 +65,9 @@ export function Waitlist() {
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
 
+  // Prevent rapid duplicate submissions.
+  const submittingRef = useRef(false);
+
   // ===================================================
   // Submit registration
   // ===================================================
@@ -50,36 +75,34 @@ export function Waitlist() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (status === "loading") return;
+    if (submittingRef.current || status === "loading") {
+      return;
+    }
 
     setError("");
 
     const form = e.currentTarget;
     const fd = new FormData(form);
 
-    const payload = {
+    const payload: WaitlistPayload = {
       role,
       name: String(fd.get("name") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
       city: String(fd.get("city") || ""),
       specialty: String(fd.get("specialty") || ""),
-      website: String(fd.get("website") || ""),
+      website: String(fd.get("website") || "").trim(),
     };
 
+    // -----------------------------------------------
     // Client-side validation
+    // -----------------------------------------------
+
     if (payload.name.length < 2 || payload.name.length > 80) {
       setError("Please enter a valid full name.");
       return;
     }
 
-    const digits = payload.phone.replace(/\D/g, "");
-
-    const ten =
-      digits.length === 12 && digits.startsWith("91")
-        ? digits.slice(2)
-        : digits;
-
-    if (!/^[6-9]\d{9}$/.test(ten)) {
+    if (!isValidIndianMobile(payload.phone)) {
       setError("Enter a valid 10-digit Indian mobile number.");
       return;
     }
@@ -94,10 +117,15 @@ export function Waitlist() {
       return;
     }
 
+    // -----------------------------------------------
+    // Start submission
+    // -----------------------------------------------
+
+    submittingRef.current = true;
     setStatus("loading");
 
     try {
-      const res = await fetch("/api/waitlist", {
+      const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -107,13 +135,19 @@ export function Waitlist() {
         cache: "no-store",
       });
 
-      const body: WaitlistResponse | null = await res.json().catch(() => null);
+      const body: WaitlistResponse | null = await response
+        .json()
+        .catch(() => null);
 
-      if (!res.ok) {
+      if (!response.ok) {
         throw new Error(
           body?.error || "We could not submit your details. Please try again.",
         );
       }
+
+      // ---------------------------------------------
+      // Validate server response
+      // ---------------------------------------------
 
       if (
         !body?.passId ||
@@ -125,11 +159,17 @@ export function Waitlist() {
         );
       }
 
+      // ---------------------------------------------
       // Registration successful
-      setPass(body.passId);
+      // ---------------------------------------------
+
+      setPass(body.passId.trim());
       setCopied(false);
       setError("");
       setStatus("success");
+
+      // Keep submission lock active until
+      // the user chooses to register another person.
     } catch (err) {
       setError(
         err instanceof Error
@@ -137,6 +177,7 @@ export function Waitlist() {
           : "Something went wrong. Please try again.",
       );
 
+      submittingRef.current = false;
       setStatus("idle");
     }
   }
@@ -149,6 +190,10 @@ export function Waitlist() {
     if (!pass) return;
 
     try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+
       await navigator.clipboard.writeText(pass);
 
       setCopied(true);
@@ -167,7 +212,11 @@ export function Waitlist() {
   // ===================================================
 
   function changeRole(nextRole: Role) {
-    if (role === nextRole || status === "loading") return;
+    if (role === nextRole || status === "loading") {
+      return;
+    }
+
+    submittingRef.current = false;
 
     setRole(nextRole);
     setStatus("idle");
@@ -182,10 +231,13 @@ export function Waitlist() {
   // ===================================================
 
   function registerAnother() {
+    submittingRef.current = false;
+
     setStatus("idle");
     setError("");
     setPass("");
     setCopied(false);
+
     setRole("patient");
   }
 
@@ -194,7 +246,11 @@ export function Waitlist() {
   // ===================================================
 
   return (
-    <section id="waitlist" className="waitlist-section">
+    <section
+      id="waitlist"
+      className="waitlist-section"
+      aria-labelledby="waitlist-main-title"
+    >
       <div className="container">
         <div className="waitlist-shell">
           {/* =========================================
@@ -211,7 +267,7 @@ export function Waitlist() {
                 <span>EARLY ACCESS · PHYSIOCONNECT</span>
               </div>
 
-              <h2 className="waitlist-title">
+              <h2 id="waitlist-main-title" className="waitlist-title">
                 Better care.
                 <br />
                 <span>Closer to home.</span>
@@ -385,7 +441,7 @@ export function Waitlist() {
                     <UserRound size={18} />
 
                     <span>
-                      <strong>I'm a patient</strong>
+                      <strong>I&apos;m a patient</strong>
                       <small>I need physiotherapy</small>
                     </span>
                   </button>
@@ -402,13 +458,20 @@ export function Waitlist() {
                     <Stethoscope size={18} />
 
                     <span>
-                      <strong>I'm a therapist</strong>
+                      <strong>I&apos;m a therapist</strong>
                       <small>I want to partner</small>
                     </span>
                   </button>
                 </div>
 
-                <form key={role} className="waitlist-form" onSubmit={submit}>
+                {/* REGISTRATION FORM */}
+
+                <form
+                  key={role}
+                  className="waitlist-form"
+                  onSubmit={submit}
+                  aria-busy={status === "loading"}
+                >
                   <input type="hidden" name="role" value={role} />
 
                   {/* FULL NAME */}
@@ -424,6 +487,7 @@ export function Waitlist() {
                       minLength={2}
                       maxLength={80}
                       autoComplete="name"
+                      autoCapitalize="words"
                       placeholder="Enter your full name"
                       disabled={status === "loading"}
                     />
@@ -443,7 +507,9 @@ export function Waitlist() {
                         autoComplete="tel"
                         inputMode="tel"
                         maxLength={16}
-                        placeholder="+91 98XXX XXXXX"
+                        pattern="(?:\+?91[\s-]?)?[6-9](?:[\s-]?\d){9}"
+                        title="Enter a valid Indian mobile number."
+                        placeholder="+91 98765 43210"
                         disabled={status === "loading"}
                       />
                     </div>
@@ -454,10 +520,14 @@ export function Waitlist() {
                       <select
                         id="waitlist-city"
                         name="city"
-                        defaultValue={cities[0] ?? ""}
+                        defaultValue=""
                         required
                         disabled={status === "loading"}
                       >
+                        <option value="" disabled>
+                          Select your city
+                        </option>
+
                         {cities.map((city) => (
                           <option key={city} value={city}>
                             {city}
@@ -479,10 +549,14 @@ export function Waitlist() {
                     <select
                       id="waitlist-specialty"
                       name="specialty"
-                      defaultValue={specialties[0]?.title ?? ""}
+                      defaultValue=""
                       required
                       disabled={status === "loading"}
                     >
+                      <option value="" disabled>
+                        Select a care category
+                      </option>
+
                       {specialties.map((specialty) => (
                         <option key={specialty.id} value={specialty.title}>
                           {specialty.title}
@@ -508,7 +582,11 @@ export function Waitlist() {
                   {/* ERROR */}
 
                   {error && (
-                    <p className="waitlist-error" role="alert">
+                    <p
+                      className="waitlist-error"
+                      role="alert"
+                      aria-live="assertive"
+                    >
                       {error}
                     </p>
                   )}

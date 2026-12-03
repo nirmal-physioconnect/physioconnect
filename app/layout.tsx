@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/providers";
 
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import "./globals.css";
 
 const SITE_URL = "https://www.physioconnect.online";

@@ -8,7 +8,7 @@ import {
   Activity,
   Wallet,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+
 const target = new Date("2027-03-03T00:00:00+05:30");
 export function Hero() {
   const [left, setLeft] = useState({ d: "--", h: "--", m: "--", s: "--" });
