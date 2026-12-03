@@ -3454,6 +3454,26 @@ h4 {
     .waitlist-privacy {
         font-size: 0.66rem;
     }
+    
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color 180ms ease, gap 180ms ease;
+}
+
+.legal-back svg {
+  flex-shrink: 0;
+}
+
+.legal-back:hover {
+  gap: 10px;
+}
+
 }
 
 /* Reduced motion accessibility */
